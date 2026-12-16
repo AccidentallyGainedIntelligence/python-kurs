@@ -22,14 +22,10 @@ def analysiere_matrix(zeilen: list[list[int]]) -> dict[str, object]:
 
     return {
         "spaltensummen": matrix.sum(axis=0).tolist(),
-
         "zeilensummen": matrix.sum(axis=1).tolist(),
-
         "min": int(matrix.min()),
         "max": int(matrix.max()),
-
         "mean": float(matrix.mean()),
-
         "geglaettet": matrix.flatten().tolist(),
     }
 

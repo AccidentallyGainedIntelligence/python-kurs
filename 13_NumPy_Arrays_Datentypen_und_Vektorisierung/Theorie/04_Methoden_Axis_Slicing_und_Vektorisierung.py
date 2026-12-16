@@ -19,10 +19,17 @@ Richtung es zusammenrechnen soll:
                         v          v          v
                         5          7          9       (eine Summe pro Spalte)
 
-Merksatz:
-  • axis=0  rechnet von OBEN nach UNTEN   (Ergebnis pro Spalte)
-  • axis=1  rechnet von LINKS nach RECHTS (Ergebnis pro Zeile)
-  • ohne    rechnet über die GANZE Tabelle zusammen
+──────────────────────────────────────────────────────────────────────────────
+  KURZES GLOSSAR VORAB (damit kein Begriff im Code fremd wirkt)
+──────────────────────────────────────────────────────────────────────────────
+  axis=0         │ Richtung von oben nach unten (ein Ergebnis pro Spalte).
+  axis=1         │ Richtung von links nach rechts (ein Ergebnis pro Zeile).
+  .mean()        │ Berechnet den Durchschnitt (arithmetisches Mittel).
+  .flatten()     │ Macht aus einer 2D-Tabelle wieder eine flache 1D-Reihe.
+  Vektorisierung │ Rechnen auf dem ganzen Array gleichzeitig (ohne Schleife).
+  list[list[int]]│ Verschachtelte Liste: eine Liste aus Zeilen voller Zahlen.
+  int() / float()│ Wandelt NumPy-Zahlen sauber in normale Python-Zahlen um.
+  __main__       │ Interner Name für die Datei, die wir gerade direkt starten.
 
 Automatische Beispieltests (Doctests):
 >>> daten = analysiere_matrix([[1, 2, 3], [4, 5, 6]])
@@ -37,49 +44,42 @@ Automatische Beispieltests (Doctests):
 """
 
 # ──────────────────────────────────────────────────────────────────────────────
-#  1 · WIR HOLEN UNS NUMPY INS PROGRAMM
+#  1 · WIR STARTEN UND HOLEN UNS NUMPY INS PROGRAMM
 # ──────────────────────────────────────────────────────────────────────────────
 
 import numpy as np
 
 
 # ──────────────────────────────────────────────────────────────────────────────
-#  2 · WIR WERTEN EINE 2D-TABELLE AUF EINEN SCHLAG AUS
+#  2 · WIR WERTEN EINE GANZE TABELLE AUF EINEN SCHLAG AUS
 # ──────────────────────────────────────────────────────────────────────────────
-#  Statt mühsam eigene Schleifen über Zeilen und Spalten zu schreiben, nutzen
-#  wir die eingebauten NumPy-Methoden .sum(), .min(), .max(), .mean() und .flatten().
+#  Statt mühsam eigene Schleifen über jede einzelne Zeile und Spalte zu
+#  schreiben, nutzen wir jetzt die eingebauten Rechen-Methoden von NumPy.
 
 def analysiere_matrix(zeilen: list[list[int]]) -> dict[str, object]:
     """Berechnet Spaltensummen, Zeilensummen, Min, Max, Schnitt und flache Liste."""
 
-    # Zuerst wandeln wir die verschachtelte Python-Liste in eine NumPy-Tabelle um:
+    # Zuerst wandeln wir die übergebene Zeilen-Liste in eine NumPy-Tabelle um:
     matrix = np.array(zeilen)
 
-    # Jetzt lassen wir NumPy alle sechs Kennzahlen direkt berechnen:
+    # Und schon lassen wir NumPy alle sechs Kennzahlen auf einmal berechnen
+    # und ordentlich als Wörterbuch zurückgeben:
     return {
-        # axis=0 addiert jede Spalte von oben nach unten: 1+4=5, 2+5=7, 3+6=9
-        "spaltensummen": matrix.sum(axis=0).tolist(),
-
-        # axis=1 addiert jede Zeile von links nach rechts: 1+2+3=6, 4+5+6=15
-        "zeilensummen": matrix.sum(axis=1).tolist(),
-
-        # Kleinster und größter Einzelwert in der gesamten Tabelle
-        "min": int(matrix.min()),
-        "max": int(matrix.max()),
-
-        # Durchschnitt (arithmetisches Mittel) aller 6 Zellen: 21 / 6 = 3.5
-        "mean": float(matrix.mean()),
-
-        # .flatten() legt alle Zeilen flach hintereinander: [1, 2, 3, 4, 5, 6]
-        "geglaettet": matrix.flatten().tolist(),
+        "spaltensummen": matrix.sum(axis=0).tolist(),  # Von oben nach unten: [5, 7, 9]
+        "zeilensummen": matrix.sum(axis=1).tolist(),   # Von links nach rechts: [6, 15]
+        "min": int(matrix.min()),                      # Kleinster Einzelwert: 1
+        "max": int(matrix.max()),                      # Größter Einzelwert: 6
+        "mean": float(matrix.mean()),                  # Durchschnitt aller Werte: 3.5
+        "geglaettet": matrix.flatten().tolist(),       # Flach in eine Reihe: [1..6]
     }
 
 
 # ──────────────────────────────────────────────────────────────────────────────
-#  3 · VEKTORISIERUNG: ALLE ZAHLEN GLEICHZEITIG VERDOPPELN
+#  3 · ZUM SCHLUSS: VEKTORISIERUNG STATT SCHLEIFEN-TIPPEREI
 # ──────────────────────────────────────────────────────────────────────────────
 #  In normalem Python müssten wir eine for-Schleife schreiben, um jede Zahl
-#  einzeln mal 2 zu nehmen. In NumPy rechnen wir einfach direkt "arr * 2":
+#  einzeln mal 2 zu nehmen. In NumPy multiplizieren wir einfach das ganze
+#  Array auf einmal — das nennt man Vektorisierung:
 #
 #    ┌───┬───┬───┬───┐           ┌───┬───┬───┬───┐
 #    │ 1 │ 2 │ 3 │ 4 │   x 2  =  │ 2 │ 4 │ 6 │ 8 │   (alles auf einen Schlag!)
@@ -93,28 +93,9 @@ def vektorisiert_verdoppeln(zahlen: list[int]) -> list[int]:
 
 
 # ──────────────────────────────────────────────────────────────────────────────
-#  4 · JETZT PROBIEREN WIR ALLES LIVE IM TERMINAL AUS
+#  4 · JETZT PROBIEREN WIR BEIDE FUNKTIONEN LIVE IM TERMINAL AUS
 # ──────────────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
     print("Tabellen-Analyse:", analysiere_matrix([[1, 2, 3], [4, 5, 6]]))
     print("Alle Werte verdoppelt:", vektorisiert_verdoppeln([1, 2, 3, 4]))
-
-
-# ══════════════════════════════════════════════════════════════════════════════
-#  GLOSSAR & ABKÜRZUNGEN IN DIESER DATEI (einmalig zum Nachschlagen)
-# ══════════════════════════════════════════════════════════════════════════════
-#
-#  Rechnen auf Arrays
-#    axis=0         │ Richtung von oben nach unten (ein Ergebnis pro Spalte).
-#    axis=1         │ Richtung von links nach rechts (ein Ergebnis pro Zeile).
-#    .mean()        │ Berechnet den Durchschnitt (arithmetisches Mittel).
-#    .flatten()     │ Macht aus einer 2D-Tabelle eine flache 1D-Reihe.
-#    Vektorisierung │ Rechnen auf dem ganzen Array gleichzeitig (ohne for-Schleife).
-#
-#  Python-Grundwörter
-#    list[list[int]]│ Verschachtelte Liste: eine Liste aus Zeilen voller Ganzzahlen.
-#    int() / float()│ Wandelt NumPy-Zahlen sauber in normale Python-Zahlen um.
-#    __main__       │ Interner Name für die Datei, die wir gerade direkt starten.
-#
-# ══════════════════════════════════════════════════════════════════════════════

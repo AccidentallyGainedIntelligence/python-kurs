@@ -17,17 +17,11 @@ def inspiziere_array(arr: np.ndarray) -> dict[str, object]:
 
     return {
         "shape": arr.shape,
-
         "ndim": arr.ndim,
-
         "dtype": str(arr.dtype),
-
         "size": arr.size,
-
         "itemsize": arr.itemsize,
-
         "gesamt_bytes": arr.size * arr.itemsize,
-
         "strides": arr.strides,
     }
 

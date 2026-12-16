@@ -4,6 +4,13 @@
   Warum wir NumPy-Arrays statt normaler Python-Listen nutzen
 ══════════════════════════════════════════════════════════════════════════════
 
+ZIEL & AGENDA DIESER DATEI:
+  1. Verstehen, warum NumPy-Arrays bei vielen Zahlen deutlich schneller sind
+     als normale Python-Listen.
+  2. Die vier wichtigsten Bauweisen kennenlernen: 1D-Reihe, 2D-Tabelle,
+     3D-Stapel und automatische Zahlenreihen mit np.arange() / np.linspace().
+  3. Form (.shape) und Dimensionen (.ndim) sicher auslesen können.
+
 Stell dir vor, wir werten in einer Firma tausende Tagesumsätze oder Messwerte
 aus. Dafür brauchen wir eine saubere, schnelle Ablage im Arbeitsspeicher.
 
@@ -169,3 +176,25 @@ if __name__ == "__main__":
     #    0.0     0.25      0.5     0.75      1.0
 
     print("np.linspace(0, 1, 5):", np.linspace(0, 1, 5))
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  MERKSÄTZE ZUM MITNEHMEN (PRÜFUNGSSICHERE FACHSPRACHE)
+# ══════════════════════════════════════════════════════════════════════════════
+#
+#  1. Python-Liste vs. NumPy-Array (ndarray):
+#     Eine Python-Liste ist heterogen (verschiedene Datentypen mischbar) und
+#     speichert Referenzen auf einzelne Objekte. Ein NumPy-Array ist homogen
+#     (ein einheitlicher Datentyp) und liegt zusammenhängend im Arbeitsspeicher.
+#
+#  2. Typische Erzeugungsfunktionen:
+#     np.array() wandelt vorhandene Daten um; np.zeros() und np.ones() erzeugen
+#     vorbelegte Arrays in der gewünschten Form (Shape); np.arange(start, stop,
+#     step) arbeitet mit fester Schrittweite (stop exklusiv), während
+#     np.linspace(start, stop, anzahl) eine feste Punktzahl inklusive Ende erzeugt.
+#
+#  3. Rückwandlung und Strukturprüfung:
+#     Mit .shape prüfen wir die Größe pro Achse als Tupel, mit .ndim die Anzahl
+#     der Dimensionen und mit .tolist() konvertieren wir zurück in eine Liste.
+#
+# ══════════════════════════════════════════════════════════════════════════════

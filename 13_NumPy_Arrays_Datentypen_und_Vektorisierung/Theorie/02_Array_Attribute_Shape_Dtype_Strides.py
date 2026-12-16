@@ -4,6 +4,14 @@
   Welche Eigenschaften (Attribute) jedes NumPy-Array über sich selbst kennt
 ══════════════════════════════════════════════════════════════════════════════
 
+ZIEL & AGENDA DIESER DATEI:
+  1. Die sechs wichtigsten Attribute eines NumPy-Arrays (.shape, .ndim,
+     .dtype, .size, .itemsize, .strides) sicher unterscheiden können.
+  2. Den exakten Speicherbedarf eines Arrays selbst berechnen können
+     (size multipliziert mit itemsize).
+  3. Verstehen, wie .strides die Speicherschritte zwischen Zeilen und
+     Spalten im Arbeitsspeicher abbildet.
+
 Wenn wir im Beruf eine unbekannte Datentabelle bekommen, verschaffen wir uns
 zuerst einen Überblick: Wie viele Zeilen und Spalten hat sie, und wie viel
 Arbeitsspeicher belegt sie überhaupt?
@@ -114,3 +122,25 @@ if __name__ == "__main__":
     # und lassen uns das Ergebnis übersichtlich im Terminal ausgeben:
     for schluessel, wert in inspiziere_array(matrix).items():
         print(f"  {schluessel}: {wert}")
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  MERKSÄTZE ZUM MITNEHMEN (PRÜFUNGSSICHERE FACHSPRACHE)
+# ══════════════════════════════════════════════════════════════════════════════
+#
+#  1. Attribute werden ohne runde Klammern abgerufen:
+#     .shape (Tupel der Achsenlängen), .ndim (Anzahl der Dimensionen), .dtype
+#     (Datentyp der Elemente) und .size (Gesamtanzahl aller Elemente) sind
+#     Objektattribute, keine Methoden.
+#
+#  2. Speicherbedarf exakt berechnen:
+#     Der reine Nutzdatenspeicher eines Arrays ergibt sich immer aus
+#     arr.size * arr.itemsize (Gesamtanzahl der Elemente mal Bytes pro Element,
+#     z. B. 6 * 8 Bytes = 48 Bytes bei einem 2x3-Array vom Typ int64).
+#
+#  3. Schrittweiten im Speicher (.strides):
+#     .strides gibt als Tupel an, wie viele Bytes im Arbeitsspeicher übersprungen
+#     werden müssen, um entlang jeder Dimension genau einen Schritt weiterzugehen
+#     (bei 2x3 int64: 24 Bytes zur nächsten Zeile, 8 Bytes zur nächsten Spalte).
+#
+# ══════════════════════════════════════════════════════════════════════════════

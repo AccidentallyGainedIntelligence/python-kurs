@@ -4,6 +4,13 @@
   Datentypen in NumPy: Automatisches Mischen und Umwandeln mit astype()
 ══════════════════════════════════════════════════════════════════════════════
 
+ZIEL & AGENDA DIESER DATEI:
+  1. Verstehen, wie NumPy gemischte Zahlen automatisch auf einen gemeinsamen
+     Datentyp hochstuft (implizite Typkonvertierung).
+  2. Mit .astype() gezielt zwischen Datentypen wechseln und wissen, warum
+     Nachkommastellen dabei abgeschnitten statt gerundet werden.
+  3. Wertebereiche kleiner Datentypen wie uint8 (0 bis 255) einschätzen können.
+
 In einem NumPy-Array müssen alle Zellen denselben Datentyp haben. Wenn wir
 Zahlen mischen oder bewusst umwandeln, gelten zwei wichtige Praxisregeln:
 
@@ -108,3 +115,24 @@ if __name__ == "__main__":
     # Als kleinen Praxis-Ausblick prüfen wir noch uint8 — diesen winzigen
     # 1-Byte-Datentyp nutzt man oft für Bild-Pixel, weil er von 0 bis 255 reicht:
     print("Erlaubter Bereich von uint8:", np.iinfo(np.uint8).min, "bis", np.iinfo(np.uint8).max)
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  MERKSÄTZE ZUM MITNEHMEN (PRÜFUNGSSICHERE FACHSPRACHE)
+# ══════════════════════════════════════════════════════════════════════════════
+#
+#  1. Implizite Typkonvertierung (Upcasting):
+#     Weil ein ndarray streng homogen ist, wählt NumPy beim Mischen von int und
+#     float automatisch den allgemeineren Datentyp (float64), um Informations-
+#     verlust zu vermeiden.
+#
+#  2. Explizite Typkonvertierung mit .astype(zieltyp):
+#     .astype() verändert niemals das bestehende Array, sondern liefert immer
+#     eine neue Kopie zurück. Bei der Umwandlung von float nach int werden
+#     Nachkommastellen abgeschnitten (Trunkierung), nicht mathematisch gerundet.
+#
+#  3. Feste Bitbreiten und Überlaufgefahr:
+#     Kompakte Typen wie uint8 (1 Byte, Wertebereich 0 bis 255) sparen erheblich
+#     Speicher, erfordern aber Aufmerksamkeit für Bereichsgrenzen (np.iinfo).
+#
+# ══════════════════════════════════════════════════════════════════════════════

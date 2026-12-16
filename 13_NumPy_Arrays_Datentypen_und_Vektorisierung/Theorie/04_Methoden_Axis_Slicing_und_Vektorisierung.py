@@ -4,6 +4,14 @@
   Auf Tabellen rechnen: axis=0 gegen axis=1 und schnelles Vektorisieren
 ══════════════════════════════════════════════════════════════════════════════
 
+ZIEL & AGENDA DIESER DATEI:
+  1. Sicher unterscheiden, wann axis=0 (Spalten-Ergebnis) und wann axis=1
+     (Zeilen-Ergebnis) bei 2D-Tabellen eingesetzt wird.
+  2. Typische Auswertungs-Methoden (.sum, .min, .max, .mean, .flatten)
+     direkt auf einer Matrix anwenden können.
+  3. Verstehen, was Vektorisierung bedeutet und warum sie Python-Schleifen
+     bei Massenberechnungen ersetzt.
+
 Stell dir eine kleine Umsatz-Tabelle mit 2 Filialen (Zeilen) und 3 Monaten
 (Spalten) vor. Mit dem Parameter "axis" (Achse) sagen wir NumPy, in welche
 Richtung es zusammenrechnen soll:
@@ -114,3 +122,23 @@ def vektorisiert_verdoppeln(zahlen: list[int]) -> list[int]:
 if __name__ == "__main__":
     print("Tabellen-Analyse:", analysiere_matrix([[1, 2, 3], [4, 5, 6]]))
     print("Alle Werte verdoppelt:", vektorisiert_verdoppeln([1, 2, 3, 4]))
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  MERKSÄTZE ZUM MITNEHMEN (PRÜFUNGSSICHERE FACHSPRACHE)
+# ══════════════════════════════════════════════════════════════════════════════
+#
+#  1. Achsenrichtung bei 2D-Arrays (axis-Parameter):
+#     axis=0 aggregiert entlang der Zeilen und liefert ein Ergebnis pro Spalte;
+#     axis=1 aggregiert entlang der Spalten und liefert ein Ergebnis pro Zeile;
+#     ohne axis-Angabe wird ein einzelner Gesamtwert über alle Elemente berechnet.
+#
+#  2. Standard-Aggregationsmethoden und Glättung:
+#     .sum(), .min(), .max() und .mean() berechnen Kennzahlen direkt auf dem
+#     Array; .flatten() erzeugt eine eindimensionale Kopie aller Elemente.
+#
+#  3. Vektorisierung statt expliziter for-Schleife:
+#     Elementweise Rechenoperationen wie arr * 2 werden intern in optimiertem
+#     C-Code ausgeführt – das ist kürzer, lesbarer und deutlich performanter.
+#
+# ══════════════════════════════════════════════════════════════════════════════

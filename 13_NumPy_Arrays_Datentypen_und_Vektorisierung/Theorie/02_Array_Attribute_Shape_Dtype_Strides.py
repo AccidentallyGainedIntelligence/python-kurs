@@ -1,21 +1,20 @@
-"""Kapitel 13 – Theorie 2: Wichtige Eigenschaften (Attribute) eines NumPy-Arrays.
+"""
+══════════════════════════════════════════════════════════════════════════════
+  KAPITEL 13 · THEORIE 2
+  Welche Eigenschaften (Attribute) jedes NumPy-Array über sich selbst kennt
+══════════════════════════════════════════════════════════════════════════════
 
-Stell dir ein NumPy-Array (Typ ``ndarray``) wie eine feste Excel-Tabelle aus Zahlen vor,
-die direkt am Stück im Arbeitsspeicher liegt. Jedes Array kennt seine eigenen Maße
-und seinen Speicherbedarf — diese Infos rufst du einfach mit einem Punkt dahinter ab:
+Wenn wir im Beruf eine unbekannte Datentabelle bekommen, schauen wir zuerst
+auf ihre Eckdaten: Wie viele Zeilen und Spalten hat sie? Wie groß ist sie?
 
-Beispiel-Tabelle (2 Zeilen, 3 Spalten):
-    Zeile 0:  [1, 2, 3]
-    Zeile 1:  [4, 5, 6]
+Genau das können wir jedes NumPy-Array direkt fragen — an dieser 2x3-Tabelle:
 
-Die wichtigsten Eigenschaften im Überblick:
-- ``.shape`` (Form): Wie viele Zeilen und Spalten hat die Tabelle? Hier ``(2, 3)``.
-- ``.ndim`` (Dimensionen): Wie viele Richtungen gibt es? Eine Liste hat 1, eine Tabelle hat 2.
-- ``.dtype`` (Datentyp): Welche Art Zahl steckt in jeder Zelle? Z. B. ``int64`` (64-Bit-Ganzzahl).
-- ``.size`` (Gesamtanzahl): Wie viele Zahlen sind insgesamt drin? Hier ``2 * 3 = 6`` Zahlen.
-- ``.itemsize`` (Größe pro Zahl): Wie viele Bytes braucht genau EINE Zahl? Bei ``int64`` sind das 8 Bytes.
-- ``.strides`` (Speicherschritte): Wie viele Bytes muss der Computer im Arbeitsspeicher springen,
-  um zur nächsten Zeile (hier 3 Zahlen * 8 Bytes = 24 Bytes) oder zur nächsten Spalte (8 Bytes) zu gelangen?
+              Spalte 0   Spalte 1   Spalte 2
+            ┌──────────┬──────────┬──────────┐
+  Zeile 0   │    1     │    2     │    3     │   <- jede Zahl braucht 8 Bytes
+            ├──────────┼──────────┼──────────┤
+  Zeile 1   │    4     │    5     │    6     │   <- 6 Zahlen x 8 Bytes = 48 Bytes
+            └──────────┴──────────┴──────────┘
 
 Automatische Beispieltests (Doctests):
 >>> info = inspiziere_array(np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int64))
@@ -25,49 +24,89 @@ Automatische Beispieltests (Doctests):
 (24, 8)
 """
 
-import numpy as np  # NumPy unter dem üblichen Kurznamen "np" laden
+# ──────────────────────────────────────────────────────────────────────────────
+#  1 · WIR HOLEN UNS NUMPY INS PROGRAMM
+# ──────────────────────────────────────────────────────────────────────────────
+#  Wie in jedem Daten-Skript laden wir NumPy unter dem Kurznamen "np".
 
+import numpy as np
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+#  2 · WIR BAUEN EINEN STECKBRIEF FÜR BELIEBIGE ARRAYS
+# ──────────────────────────────────────────────────────────────────────────────
+#  Wir schreiben eine Funktion "inspiziere_array", der wir irgendein Array
+#  übergeben können. Sie liest alle sechs wichtigen Eigenschaften aus und
+#  gibt uns den fertigen Steckbrief als Wörterbuch (dict) zurück.
 
 def inspiziere_array(arr: np.ndarray) -> dict[str, object]:
-    """Liest alle wichtigen Eigenschaften eines NumPy-Arrays aus und gibt sie als Wörterbuch zurück.
+    """Erstellt einen übersichtlichen Steckbrief zu Form und Speicher eines Arrays."""
 
-    Übergabeparameter:
-        arr: Ein beliebiges NumPy-Array (z. B. eine 1D-Liste oder eine 2D-Tabelle).
+    # So liegen die 6 Zahlen unserer 2x3-Tabelle wirklich im Arbeitsspeicher:
+    #
+    #   [  1  |  2  |  3  |  4  |  5  |  6  ]
+    #    <--- 24 Bytes --->
+    #    (Sprung zur nächsten Zeile: 3 Zahlen x 8 Bytes = 24 Bytes)
+    #    <8 B>
+    #    (Sprung zur nächsten Spalte: 1 Zahl = 8 Bytes)
+    #
+    # Genau dieses Paar (24, 8) liefert uns NumPy über ".strides"!
 
-    Rückgabewert:
-        Ein Python-Dictionary (Wörterbuch mit Name -> Wert), das Form, Größe
-        und Speicherverbrauch des Arrays übersichtlich sammelt.
-    """
     return {
-        # Form der Tabelle als Tupel: (Anzahl Zeilen, Anzahl Spalten), z. B. (2, 3)
+        # Form der Tabelle als Tupel: (Anzahl Zeilen, Anzahl Spalten) -> (2, 3)
         "shape": arr.shape,
 
-        # Anzahl der Dimensionen (1 = einfache Reihe, 2 = Tabelle, 3 = Würfel)
+        # Anzahl der Dimensionen: 1 = Reihe, 2 = Tabelle, 3 = Stapel
         "ndim": arr.ndim,
 
-        # Datentyp der einzelnen Zellen als lesbarer Text, z. B. "int64"
+        # Welcher Zahlentyp steckt in jeder Zelle? Hier als Text: "int64"
         "dtype": str(arr.dtype),
 
-        # Gesamtanzahl aller gespeicherten Zahlen (bei 2 Zeilen x 3 Spalten = 6)
+        # Wie viele Zahlen sind insgesamt gespeichert? Bei 2x3 sind es 6
         "size": arr.size,
 
-        # Speicherplatz für genau EINE einzelne Zahl in Bytes (int64 = 8 Bytes)
+        # Wie viele Bytes belegt genau EINE Zahl? Bei int64 sind es 8 Bytes
         "itemsize": arr.itemsize,
 
-        # Gesamter Speicherverbrauch aller Zahlen zusammen: Anzahl * Bytes pro Zahl (6 * 8 = 48 Bytes)
+        # Gesamter Speicherverbrauch: Anzahl Zahlen x Bytes pro Zahl = 48 Bytes
         "gesamt_bytes": arr.size * arr.itemsize,
 
-        # Sprungweiten im Arbeitsspeicher in Bytes: (Sprung zur nächsten Zeile, Sprung zur nächsten Spalte)
-        # Beispiel bei (2, 3) mit je 8 Bytes: nächste Zeile = 3 * 8 = 24 Bytes, nächste Spalte = 8 Bytes -> (24, 8)
+        # Sprungweiten im Arbeitsspeicher: (nächste Zeile, nächste Spalte) -> (24, 8)
         "strides": arr.strides,
     }
 
 
-# Dieser Block läuft nur, wenn du diese Datei direkt startest (nicht beim Importieren in anderen Dateien).
+# ──────────────────────────────────────────────────────────────────────────────
+#  3 · JETZT PROBIEREN WIR DEN STECKBRIEF LIVE IM TERMINAL AUS
+# ──────────────────────────────────────────────────────────────────────────────
+#  Läuft nur, wenn wir diese Datei direkt über Play starten.
+
 if __name__ == "__main__":
-    # Wir bauen eine kleine 2x3-Tabelle aus 64-Bit-Ganzzahlen (je 8 Bytes Speicher pro Zahl).
+    # Wir legen unsere 2x3-Beispieltabelle aus 64-Bit-Ganzzahlen an:
     matrix = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int64)
 
-    # Alle gesammelten Eigenschaften zeilenweise und gut lesbar im Terminal ausgeben.
+    # Danach gehen wir alle Einträge des Steckbriefs der Reihe nach durch
+    # und drucken sie sauber untereinander ins Terminal:
     for schluessel, wert in inspiziere_array(matrix).items():
         print(f"  {schluessel}: {wert}")
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  GLOSSAR & ABKÜRZUNGEN IN DIESER DATEI (einmalig zum Nachschlagen)
+# ══════════════════════════════════════════════════════════════════════════════
+#
+#  Array-Eigenschaften (Attribute – ohne Klammern abrufbar)
+#    .shape     │ Form des Arrays als Tupel, z. B. (2, 3) für 2 Zeilen, 3 Spalten.
+#    .ndim      │ "Number of Dimensions" – Anzahl der Richtungen (Achsen).
+#    .dtype     │ "Data Type" – gemeinsamer Datentyp aller Zellen, z. B. int64.
+#    .size      │ Gesamtanzahl aller Elemente im Array (Zeilen x Spalten).
+#    .itemsize  │ Speicherbedarf einer einzelnen Zahl in Bytes (int64 = 8 Bytes).
+#    .strides   │ Sprungweiten in Bytes pro Dimension im Arbeitsspeicher.
+#
+#  Datentypen & Python-Begriffe
+#    int64      │ 64-Bit-Ganzzahl ("Integer"): belegt exakt 8 Bytes im Speicher.
+#    dict       │ "Dictionary" – Wörterbuch aus Name-Wert-Paaren.
+#    .items()   │ Liefert alle (Name, Wert)-Paare eines Wörterbuchs für Schleifen.
+#    __main__   │ Interner Name für die Datei, die wir gerade direkt starten.
+#
+# ══════════════════════════════════════════════════════════════════════════════

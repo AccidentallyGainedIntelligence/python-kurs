@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OOP Lernen – mit Narrator</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --border: #d4dff7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #3b82f6;
+    --accent-soft: #dbeafe;
+    --green: #10b981;
+    --green-soft: #d1fae5;
+    --pink: #ec4899;
+    --purple: #8b5cf6;
+    --yellow: #f59e0b;
+    --orange: #f97316;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    background: linear-gradient(160deg, #e0e7ff 0%, #f0f9ff 40%, #fef3c7 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Header */
+header {
+    padding: 14px 24px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+header h1 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+header h1 span {
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.badge {
+    font-size: 0.72rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    max-width: 1240px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    gap: 18px;
+}
+@media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+}
+
+/* Stage */
+.stage {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    min-height: 520px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(59,130,246,0.08);
+}
+
+.stage-header {
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 5;
+}
+.stage-header .step-label {
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+.stage-header h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+.stage-header p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+
+/* Visual */
+.visual {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    min-height: 260px;
+    position: relative;
+    z-index: 2;
+}
+
+.blueprint {
+    width: 200px;
+    background: linear-gradient(145deg, #eff6ff, #f0f9ff);
+    border: 2px dashed #93c5fd;
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+    transition: all 0.6s cubic-bezier(0.34,1.56,0.64,1);
+    opacity: 0;
+    transform: scale(0.6) rotate(-6deg);
+    box-shadow: 0 8px 24px rgba(59,130,246,0.1);
+}
+.blueprint.show {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+.blueprint .label {
+    font-size: 0.62rem;
+    color: #64748b;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+.blueprint .name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+.blueprint .attrs {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: #475569;
+    text-align: left;
+    line-height: 1.6;
+}
+
+.arrow {
+    font-size: 1.7rem;
+    color: var(--accent);
+    opacity: 0;
+    transform: scale(0.2);
+    transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+.arrow.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.car {
+    width: 175px;
+    background: linear-gradient(160deg, #fff, #f8fafc);
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+    transition: all 0.55s cubic-bezier(0.34,1.56,0.64,1);
+    opacity: 0;
+    transform: scale(0.4) translateY(30px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+.car.show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+.car.active {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59,130,246,0.18), 0 8px 24px rgba(59,130,246,0.12);
+}
+.car .icon {
+    font-size: 2.3rem;
+    margin-bottom: 3px;
+    display: inline-block;
+    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.car.blue .icon { filter: hue-rotate(195deg) saturate(1.3); }
+.car.gray .icon { filter: grayscale(0.4) brightness(0.95); }
+.car.pop .icon { animation: icon-bounce 0.55s cubic-bezier(0.34,1.56,0.64,1); }
+@keyframes icon-bounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.4) rotate(-8deg); }
+    60% { transform: scale(0.9) rotate(4deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+.car h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+.car .attrs {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: #64748b;
+    text-align: left;
+    line-height: 1.55;
+}
+.car .attrs .new {
+    color: var(--green);
+    font-weight: 700;
+    animation: glow-green 0.7s ease;
+}
+@keyframes glow-green {
+    0% { background: #bbf7d0; border-radius: 3px; }
+    100% { background: transparent; }
+}
+
+/* Bottom panels */
+.bottom-panel {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    position: relative;
+    z-index: 5;
+}
+@media (max-width: 700px) { .bottom-panel { grid-template-columns: 1fr; } }
+
+.code-box, .explain-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    min-height: 88px;
+}
+.code-box {
+    font-family: 'JetBrains Mono', monospace;
+    white-space: pre-wrap;
+    color: #334155;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-color: #1e293b;
+}
+.code-box .kw { color: #c084fc; }
+.code-box .cl { color: #38bdf8; }
+.code-box .st { color: #4ade80; }
+.code-box .nu { color: #fbbf24; }
+.code-box .cm { color: #64748b; }
+.code-box .self { color: #f472b6; font-weight: 600; }
+
+.explain-box {
+    border-left: 4px solid var(--accent);
+    background: #eff6ff;
+    color: #1e40af;
+}
+.explain-box b { color: #1e3a8a; }
+
+/* Sidebar */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.steps-card, .controls-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+.steps-card { flex: 1; }
+.steps-card h3 {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+.step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 3px;
+}
+.step-item:hover { background: #f1f5f9; }
+.step-item.active {
+    background: var(--accent-soft);
+    border: 1px solid #93c5fd;
+}
+.step-item.done .step-num {
+    background: var(--green);
+    color: white;
+}
+.step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.step-item.active .step-num {
+    background: var(--accent);
+    color: white;
+}
+.step-text {
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+.step-text small {
+    display: block;
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 0.74rem;
+    margin-top: 1px;
+}
+
+.controls-row {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+.controls-row button {
+    flex: 1;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 6px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+}
+.controls-row button:hover:not(:disabled) {
+    background: #e2e8f0;
+    transform: translateY(-1px);
+}
+.controls-row button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.controls-row button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+}
+.controls-row button.primary:hover:not(:disabled) {
+    background: #2563eb;
+}
+
+.progress-wrap {
+    height: 5px;
+    background: #e2e8f0;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    width: 0%;
+    transition: width 0.4s ease;
+    border-radius: 5px;
+}
+.progress-text {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Narrator */
+.narrator {
+    position: absolute;
+    z-index: 50;
+    transition: all 0.7s cubic-bezier(0.34,1.4,0.64,1);
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: scale(0.5);
+}
+.narrator.show {
+    opacity: 1;
+    transform: scale(1);
+}
+.narrator-body {
+    font-size: 2.8rem;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+    animation: narrator-float 2.5s ease-in-out infinite;
+}
+@keyframes narrator-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+.narrator-arm {
+    position: absolute;
+    font-size: 1.4rem;
+    transition: all 0.4s ease;
+}
+.speech-bubble {
+    background: white;
+    border: 2px solid #93c5fd;
+    border-radius: 16px;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #1e40af;
+    max-width: 160px;
+    text-align: center;
+    line-height: 1.3;
+    position: relative;
+    margin-bottom: 6px;
+    box-shadow: 0 4px 14px rgba(59,130,246,0.15);
+    opacity: 0;
+    transform: scale(0.7);
+    transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+.speech-bubble.show {
+    opacity: 1;
+    transform: scale(1);
+}
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 8px solid transparent;
+    border-top-color: #93c5fd;
+}
+
+/* Overlay */
+.overlay-msg {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s;
+    z-index: 30;
+    border-radius: 20px;
+}
+.overlay-msg.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+.overlay-msg .content {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.55;
+    max-width: 460px;
+    color: #1e293b;
+}
+.overlay-msg .highlight { color: #059669; }
+.overlay-msg .pink { color: #db2777; }
+
+/* Sound toggle */
+.sound-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.15s;
+}
+.sound-btn:hover { background: #f1f5f9; }
+.sound-btn.off { opacity: 0.45; }
+</style>
+</head>
+<body>
+<header>
+    <h1>🚗 <span>OOP</span> lernen</h1>
+    <div style="display:flex;align-items:center;gap:10px;">
+        <button class="sound-btn" id="sound-btn" title="Sound an/aus">🔊</button>
+        <div class="badge">Auto-Beispiel</div>
+    </div>
+</header>
+
+<div class="main">
+    <div class="stage" id="stage">
+        <div class="overlay-msg" id="overlay">
+            <div class="content" id="overlay-content"></div>
+        </div>
+
+        <!-- Narrator -->
+        <div class="narrator" id="narrator">
+            <div class="speech-bubble" id="speech"></div>
+            <div class="narrator-body">🦊</div>
+        </div>
+
+        <div class="stage-header">
+            <div class="step-label" id="step-label">Bereit</div>
+            <h2 id="stage-title">Willkommen!</h2>
+            <p id="stage-desc">Drück auf Start – ich erklär dir alles Schritt für Schritt.</p>
+        </div>
+
+        <div class="visual" id="visual">
+            <div class="blueprint" id="blueprint">
+                <div class="label">Klasse = Bauplan</div>
+                <div class="name">Auto</div>
+                <div class="attrs" id="bp-attrs">
+                    marke = "Mercedes"<br>
+                    modell = "A-Klasse"<br>
+                    km_stand = 10000<br>
+                    farbe = "rot"
+                </div>
+            </div>
+            <div class="arrow" id="arrow">→</div>
+            <div class="car" id="car1">
+                <div class="icon">🚗</div>
+                <h4>mein_auto</h4>
+                <div class="attrs" id="car1-attrs">marke: Mercedes<br>modell: A-Klasse<br>km_stand: 10000<br>farbe: rot</div>
+            </div>
+            <div class="car" id="car2">
+                <div class="icon">🚗</div>
+                <h4>mein_auto2</h4>
+                <div class="attrs" id="car2-attrs">marke: Mercedes<br>modell: A-Klasse<br>km_stand: 10000<br>farbe: rot</div>
+            </div>
+        </div>
+
+        <div class="bottom-panel">
+            <div class="code-box" id="code-box">// Code erscheint hier</div>
+            <div class="explain-box" id="explain-box">Erklärung erscheint hier</div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="steps-card">
+            <h3>Schritte</h3>
+            <div id="steps-list"></div>
+        </div>
+        <div class="controls-card">
+            <div class="controls-row">
+                <button id="btn-prev" disabled>← Zurück</button>
+                <button class="primary" id="btn-play">▶ Start</button>
+                <button id="btn-next" disabled>Weiter →</button>
+            </div>
+            <div class="controls-row">
+                <button id="btn-restart">↺ Neu starten</button>
+            </div>
+            <div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+            <div class="progress-text" id="progress-text">0 / 8</div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===== SOUND ENGINE =====
+let soundOn = true;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playTone(freq, duration, type='sine', vol=0.15) {
+    if (!soundOn) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+}
+
+function sfx(name) {
+    if (!soundOn) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    switch(name) {
+        case 'pop':
+            playTone(520, 0.12, 'sine', 0.12);
+            setTimeout(() => playTone(780, 0.1, 'sine', 0.08), 60);
+            break;
+        case 'whoosh':
+            playTone(200, 0.2, 'triangle', 0.08);
+            setTimeout(() => playTone(400, 0.15, 'triangle', 0.06), 80);
+            break;
+        case 'success':
+            playTone(523, 0.12, 'sine', 0.12);
+            setTimeout(() => playTone(659, 0.12, 'sine', 0.12), 100);
+            setTimeout(() => playTone(784, 0.18, 'sine', 0.12), 200);
+            break;
+        case 'step':
+            playTone(440, 0.08, 'sine', 0.07);
+            break;
+        case 'click':
+            playTone(900, 0.04, 'square', 0.04);
+            break;
+        case 'boing':
+            playTone(300, 0.15, 'sine', 0.1);
+            setTimeout(() => playTone(500, 0.12, 'sine', 0.08), 70);
+            break;
+    }
+}
+
+document.getElementById('sound-btn').addEventListener('click', function() {
+    soundOn = !soundOn;
+    this.textContent = soundOn ? '🔊' : '🔇';
+    this.classList.toggle('off', !soundOn);
+    sfx('click');
+});
+
+// ===== STEPS DATA =====
+const steps = [
+    {
+        title: "Das Problem",
+        desc: "Warum brauchen wir überhaupt Klassen?",
+        label: "Einführung",
+        code: "// Ein Autohändler will 10.000+ Fahrzeuge verwalten",
+        explain: "Stell dir vor, du musst über 10.000 Autos speichern. Jedes hat Marke, Modell, km-Stand und Farbe. Einzelne Variablen wären totaler Chaos. Deshalb gibt es Klassen!",
+        speech: "Hey! Lass uns OOP checken 🦊",
+        narratorPos: { top: '40%', left: '50%' },
+        setup: () => {
+            hideAll();
+            showOverlay('Ein Autohändler will <span class="highlight">10.000+ Fahrzeuge</span> digital verwalten.<br><br>Wie speichert man das sinnvoll?');
+        }
+    },
+    {
+        title: "Die Klasse = Bauplan",
+        desc: "Die Klasse ist nur die Vorlage – noch kein echtes Auto.",
+        label: "Klasse",
+        code: `<span class="kw">class</span> <span class="cl">Auto</span>:\n    marke = <span class="st">"Mercedes"</span>\n    modell = <span class="st">"A-Klasse"</span>\n    km_stand = <span class="nu">10000</span>\n    farbe = <span class="st">"rot"</span>`,
+        explain: "Die Klasse beschreibt nur: „Jedes Auto hat diese Eigenschaften.“ Es existiert noch kein konkretes Auto. Vergleich: Eine Bauzeichnung ist auch noch kein Haus.",
+        speech: "Das ist der Bauplan!",
+        narratorPos: { top: '38%', left: '22%' },
+        setup: () => {
+            hideOverlay();
+            hideAll();
+            show(blueprint);
+            setBP('marke = "Mercedes"<br>modell = "A-Klasse"<br>km_stand = 10000<br>farbe = "rot"');
+            sfx('pop');
+        }
+    },
+    {
+        title: "Instanziierung",
+        desc: "Aus dem Bauplan wird ein konkretes Objekt.",
+        label: "Objekt erzeugen",
+        code: `mein_auto = <span class="cl">Auto</span>()  <span class="cm"># ← Instanziierung</span>`,
+        explain: "Mit <b>Auto()</b> sagen wir: „Bau mir jetzt ein echtes Auto nach diesem Bauplan.“ Das Ergebnis speichern wir in der Variable <b>mein_auto</b>.",
+        speech: "Zack – ein echtes Auto!",
+        narratorPos: { top: '36%', left: '58%' },
+        setup: () => {
+            hideOverlay();
+            show(blueprint); show(arrow); show(car1);
+            car1.classList.add('active');
+            car2.classList.remove('active','blue','gray');
+            setCar1('marke: Mercedes<br>modell: A-Klasse<br>km_stand: 10000<br>farbe: rot');
+            sfx('boing');
+        }
+    },
+    {
+        title: "Mehrere Objekte",
+        desc: "Aus einer Klasse können viele verschiedene Autos entstehen.",
+        label: "Viele Objekte",
+        code: `mein_auto2 = <span class="cl">Auto</span>()\nmein_auto2.marke = <span class="st">"BMW"</span>\nmein_auto2.modell = <span class="st">"M5"</span>\nmein_auto2.farbe = <span class="st">"blau"</span>\nmein_auto2.km_stand = <span class="nu">7000000</span>`,
+        explain: "Beide Autos kommen aus dem gleichen Bauplan, haben aber unterschiedliche Werte. Ein Bauplan → beliebig viele verschiedene Exemplare.",
+        speech: "Gleicher Bauplan, andere Werte!",
+        narratorPos: { top: '34%', left: '72%' },
+        setup: () => {
+            hideOverlay();
+            show(blueprint); show(arrow); show(car1); show(car2);
+            car1.classList.remove('active');
+            car2.classList.add('active','blue');
+            pop(car2);
+            setCar1('marke: Mercedes<br>modell: A-Klasse<br>km_stand: 10000<br>farbe: rot');
+            setCar2('<span class="new">marke: BMW</span><br><span class="new">modell: M5</span><br><span class="new">km_stand: 7000000</span><br><span class="new">farbe: blau</span>');
+            sfx('whoosh');
+        }
+    },
+    {
+        title: "Eigener Zustand",
+        desc: "Änderungen betreffen nur das jeweilige Objekt.",
+        label: "Zustand",
+        code: `mein_auto2.km_stand += <span class="nu">100</span>\n<span class="cm"># nur mein_auto2 ändert sich</span>`,
+        explain: "Wenn wir den km-Stand erhöhen, passiert das nur bei diesem einen Auto. Das andere merkt nichts. Jedes Objekt hat seinen eigenen Zustand.",
+        speech: "Nur dieses Auto ändert sich!",
+        narratorPos: { top: '34%', left: '72%' },
+        setup: () => {
+            hideOverlay();
+            show(blueprint); show(arrow); show(car1); show(car2);
+            car2.classList.add('active','blue');
+            setCar1('marke: Mercedes<br>modell: A-Klasse<br>km_stand: 10000<br>farbe: rot');
+            setCar2('<span class="new">marke: BMW</span><br><span class="new">modell: M5</span><br><span class="new">km_stand: 7000100</span><br><span class="new">farbe: blau</span>');
+            pop(car2);
+            sfx('step');
+        }
+    },
+    {
+        title: "Methoden = Fähigkeiten",
+        desc: "Bisher hatten Autos nur Daten. Jetzt bekommen sie Verhalten.",
+        label: "Methoden",
+        code: `<span class="kw">def</span> fahren(<span class="self">self</span>, strecke):\n    <span class="self">self</span>.km_stand += strecke\n\nmein_auto.fahren(<span class="nu">100</span>)`,
+        explain: "<b>self</b> bedeutet: „dieses Auto hier“. Bei <b>mein_auto.fahren(100)</b> weiß die Methode durch self, welches Auto gemeint ist.",
+        speech: "self = dieses Auto hier!",
+        narratorPos: { top: '38%', left: '22%' },
+        setup: () => {
+            hideOverlay();
+            show(blueprint); show(arrow); show(car1);
+            hide(car2);
+            car1.classList.add('active');
+            setBP('def fahren(<span style="color:#ec4899">self</span>, strecke):<br>&nbsp;&nbsp;<span style="color:#ec4899">self</span>.km_stand += strecke');
+            setCar1('marke: Mercedes<br>modell: A-Klasse<br><span class="new">km_stand: 10100</span><br>farbe: rot');
+            pop(car1);
+            sfx('success');
+        }
+    },
+    {
+        title: "starten() – Werte setzen",
+        desc: "Objektspezifische Eigenschaften setzt man über Methoden.",
+        label: "Initialisieren",
+        code: `<span class="kw">def</span> starten(<span class="self">self</span>, marke, modell, km_stand, farbe):\n    <span class="self">self</span>.marke = marke\n    <span class="self">self</span>.modell = modell\n    ...`,
+        explain: "Attribute setzt man am besten innerhalb einer Methode – weil man nur dort Zugriff auf <b>self</b> hat. (Später kommt dafür __init__.)",
+        speech: "So bekommt jedes Auto eigene Werte!",
+        narratorPos: { top: '32%', left: '55%' },
+        setup: () => {
+            hideOverlay();
+            show(blueprint); show(arrow); show(car1); show(car2);
+            car1.classList.add('active','gray');
+            car2.classList.add('active','blue');
+            setBP('def starten(<span style="color:#ec4899">self</span>, ...):<br>&nbsp;&nbsp;self.marke = marke<br>&nbsp;&nbsp;self.modell = modell<br>&nbsp;&nbsp;...');
+            setCar1('<span class="new">marke: BMW</span><br><span class="new">modell: M5</span><br><span class="new">km_stand: 10000</span><br><span class="new">farbe: grau</span>');
+            setCar2('<span class="new">marke: Mercedes</span><br><span class="new">modell: A-Klasse</span><br><span class="new">km_stand: 70000</span><br><span class="new">farbe: blau</span>');
+            pop(car1); pop(car2);
+            sfx('whoosh');
+        }
+    },
+    {
+        title: "Zusammenfassung",
+        desc: "Die wichtigsten Begriffe auf einen Blick.",
+        label: "Fazit",
+        code: `// Klasse  = Bauplan\n// Objekt  = konkretes Exemplar\n// Attribut = Zustand (Daten)\n// Methode = Verhalten\n// self    = dieses Objekt hier`,
+        explain: "Wenn du diese fünf Begriffe drauf hast, hast du den Kern von objektorientierter Programmierung verstanden. Stark!",
+        speech: "Du hast's gecheckt! 🎉",
+        narratorPos: { top: '40%', left: '50%' },
+        setup: () => {
+            hideAll();
+            showOverlay(`<span class="highlight">Klasse</span> = der Bauplan<br><span class="highlight">Objekt</span> = ein konkretes Exemplar<br><span class="highlight">Attribut</span> = eine Eigenschaft<br><span class="highlight">Methode</span> = eine Fähigkeit<br><span class="pink">self</span> = „dieses Objekt hier“`);
+            sfx('success');
+        }
+    }
+];
+
+let current = -1;
+let playing = false;
+let autoTimer = null;
+
+const blueprint = document.getElementById('blueprint');
+const arrow = document.getElementById('arrow');
+const car1 = document.getElementById('car1');
+const car2 = document.getElementById('car2');
+const codeBox = document.getElementById('code-box');
+const explainBox = document.getElementById('explain-box');
+const overlay = document.getElementById('overlay');
+const overlayContent = document.getElementById('overlay-content');
+const progress = document.getElementById('progress');
+const progressText = document.getElementById('progress-text');
+const stepLabel = document.getElementById('step-label');
+const stageTitle = document.getElementById('stage-title');
+const stageDesc = document.getElementById('stage-desc');
+const stepsList = document.getElementById('steps-list');
+const btnPlay = document.getElementById('btn-play');
+const btnPrev = document.getElementById('btn-prev');
+const btnNext = document.getElementById('btn-next');
+const btnRestart = document.getElementById('btn-restart');
+const narrator = document.getElementById('narrator');
+const speech = document.getElementById('speech');
+const stage = document.getElementById('stage');
+
+function show(el) { el.classList.add('show'); }
+function hide(el) { el.classList.remove('show'); }
+function hideAll() {
+    hide(blueprint); hide(arrow); hide(car1); hide(car2);
+    car1.classList.remove('active','blue','gray');
+    car2.classList.remove('active','blue','gray');
+}
+function showOverlay(html) {
+    overlayContent.innerHTML = html;
+    overlay.classList.add('show');
+}
+function hideOverlay() { overlay.classList.remove('show'); }
+function setBP(html) { document.getElementById('bp-attrs').innerHTML = html; }
+function setCar1(html) { document.getElementById('car1-attrs').innerHTML = html; }
+function setCar2(html) { document.getElementById('car2-attrs').innerHTML = html; }
+function pop(car) {
+    car.classList.remove('pop');
+    void car.offsetWidth;
+    car.classList.add('pop');
+}
+
+function moveNarrator(pos, text) {
+    narrator.style.top = pos.top;
+    narrator.style.left = pos.left;
+    narrator.classList.add('show');
+    speech.textContent = text;
+    speech.classList.remove('show');
+    setTimeout(() => speech.classList.add('show'), 200);
+}
+
+function buildSteps() {
+    stepsList.innerHTML = steps.map((s, i) => `
+        <div class="step-item" data-i="${i}">
+            <div class="step-num">${i+1}</div>
+            <div class="step-text">${s.title}<small>${s.label}</small></div>
+        </div>
+    `).join('');
+    stepsList.querySelectorAll('.step-item').forEach(el => {
+        el.addEventListener('click', () => { sfx('click'); goTo(+el.dataset.i); });
+    });
+}
+
+function updateUI() {
+    const total = steps.length;
+    progress.style.width = current < 0 ? '0%' : ((current+1)/total*100) + '%';
+    progressText.textContent = current < 0 ? `0 / ${total}` : `${current+1} / ${total}`;
+    btnPrev.disabled = current <= 0;
+    btnNext.disabled = current >= total-1 && current !== -1;
+    btnPlay.textContent = playing ? '⏸ Pause' : (current === -1 ? '▶ Start' : '▶ Abspielen');
+    stepsList.querySelectorAll('.step-item').forEach((el, i) => {
+        el.classList.remove('active','done');
+        if (i === current) el.classList.add('active');
+        if (i < current) el.classList.add('done');
+    });
+}
+
+function goTo(index) {
+    if (index < 0 || index >= steps.length) return;
+    stopAuto();
+    current = index;
+    const s = steps[current];
+    stepLabel.textContent = `Schritt ${current+1} von ${steps.length}`;
+    stageTitle.textContent = s.title;
+    stageDesc.textContent = s.desc;
+    codeBox.innerHTML = s.code;
+    explainBox.innerHTML = s.explain;
+    s.setup();
+    moveNarrator(s.narratorPos, s.speech);
+    updateUI();
+    sfx('step');
+}
+
+function next() { if (current < steps.length-1) goTo(current+1); else stopAuto(); }
+function prev() { if (current > 0) goTo(current-1); }
+
+function stopAuto() {
+    playing = false;
+    clearInterval(autoTimer);
+    autoTimer = null;
+    updateUI();
+}
+
+function togglePlay() {
+    if (playing) { stopAuto(); return; }
+    playing = true;
+    updateUI();
+    if (current === -1) goTo(0);
+    autoTimer = setInterval(() => {
+        if (current >= steps.length-1) { stopAuto(); return; }
+        next();
+    }, 6000);
+}
+
+function restart() {
+    stopAuto();
+    current = -1;
+    hideAll();
+    hideOverlay();
+    narrator.classList.remove('show');
+    speech.classList.remove('show');
+    stepLabel.textContent = 'Bereit';
+    stageTitle.textContent = 'Willkommen!';
+    stageDesc.textContent = 'Drück auf Start – ich erklär dir alles Schritt für Schritt.';
+    codeBox.textContent = '// Code erscheint hier';
+    explainBox.textContent = 'Erklärung erscheint hier';
+    updateUI();
+    sfx('click');
+}
+
+btnPlay.addEventListener('click', () => { sfx('click'); togglePlay(); });
+btnNext.addEventListener('click', () => { sfx('click'); stopAuto(); next(); });
+btnPrev.addEventListener('click', () => { sfx('click'); stopAuto(); prev(); });
+btnRestart.addEventListener('click', restart);
+
+buildSteps();
+updateUI();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# Lokale Videos und Medien (bleiben lokal bzw. im Google-Drive-Sync)
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+
+# Eigene Nebenprojekte (bleiben lokal, nicht im oeffentlichen Kurs-Repo)
+Zusatz_Projekte/
+**/Zusatz_Projekte/
+**/Zusatz - Projekte/
+
+# Fremde Dozenten-Originaldateien und Live-Mitschriften (Urheberrecht / Datenschutz)
+**/Dozent_*
+Dozent_*
+
+# Python-Caches, virtuelle Umgebungen und Build-Artefakte
+**/__pycache__/
+*.py[cod]
+**/.venv/
+**/.venv*/
+**/venv/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/target/
+**/node_modules/
+
+# Betriebssystem-Dateien und Geheimnisse
+.DS_Store
+**/.DS_Store
+._*
+**/._*
+.env
+**/.env
+.env.*
+**/.env.*
+**/*.key
+**/*.pem

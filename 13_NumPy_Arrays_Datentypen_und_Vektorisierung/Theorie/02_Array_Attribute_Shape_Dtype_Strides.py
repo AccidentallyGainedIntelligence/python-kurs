@@ -18,18 +18,37 @@ Genau das können wir jedes NumPy-Array direkt fragen — hier unser Beispiel:
             └──────────┴──────────┴──────────┘
 
 ──────────────────────────────────────────────────────────────────────────────
-  KURZES GLOSSAR VORAB (damit kein Begriff im Code fremd wirkt)
+  GLOSSAR VORAB (kurz und verständlich, damit kein Begriff im Code fremd wirkt)
 ──────────────────────────────────────────────────────────────────────────────
-  .shape     │ Form des Arrays als Tupel, z. B. (2, 3) für 2 Zeilen, 3 Spalten.
-  .ndim      │ "Number of Dimensions" – Anzahl der Richtungen (Achsen).
-  .dtype     │ "Data Type" – gemeinsamer Datentyp aller Zellen, z. B. int64.
-  .size      │ Gesamtanzahl aller Zahlen im Array (Zeilen x Spalten).
-  .itemsize  │ Speicherbedarf einer einzelnen Zahl in Bytes (int64 = 8 Bytes).
-  .strides   │ Sprungweiten in Bytes pro Richtung im Arbeitsspeicher.
-  int64      │ 64-Bit-Ganzzahl ("Integer"): belegt exakt 8 Bytes im Speicher.
-  dict       │ "Dictionary" – Wörterbuch aus Name-Wert-Paaren.
-  .items()   │ Liefert alle (Name, Wert)-Paare eines Wörterbuchs für Schleifen.
-  __main__   │ Interner Name für die Datei, die wir gerade direkt starten.
+  .shape     │ Zeigt uns die genaue Form der Tabelle als Klammer-Paar, z. B.
+             │ (2, 3) für 2 Zeilen und 3 Spalten – ideal für den ersten Check.
+
+  .ndim      │ Steht für "Number of Dimensions" und nennt die Anzahl der Achsen:
+             │ 1 für eine flache Reihe, 2 für eine Tabelle, 3 für einen Stapel.
+
+  .dtype     │ Steht für "Data Type" und verrät, welche Art Zahl in jeder Zelle
+             │ steckt (z. B. int64 für Ganzzahlen oder float64 für Kommazahlen).
+
+  .size      │ Zählt alle einzelnen Zellen im gesamten Array zusammen – bei einer
+             │ 2x3-Tabelle also genau 6 gespeicherte Zahlen.
+
+  .itemsize  │ Gibt an, wie viele Bytes genau EINE einzige Zahl im Arbeitsspeicher
+             │ belegt; bei einer 64-Bit-Ganzzahl (int64) sind das exakt 8 Bytes.
+
+  .strides   │ Verrät, wie viele Bytes der Computer im Speicher springen muss,
+             │ um zur nächsten Zeile oder zur nächsten Spalte zu gelangen.
+
+  int64      │ Eine 64-Bit-Ganzzahl ("Integer") ohne Nachkommastellen; sie kann
+             │ riesige positive und negative Zahlen speichern und braucht 8 Bytes.
+
+  dict       │ "Dictionary" – ein Wörterbuch aus Name-Wert-Paaren, mit dem wir
+             │ mehrere Ergebnisse sauber beschriftet an einem Ort bündeln.
+
+  .items()   │ Eine Methode auf Wörterbüchern, die uns in einer Schleife immer
+             │ direkt Name und zugehörigen Wert gleichzeitig liefert.
+
+  __main__   │ Pythons interner Name für die Datei, die wir gerade selbst über
+             │ Play gestartet haben (und nicht nur aus einer anderen Datei laden).
 
 Automatische Beispieltests (Doctests):
 >>> info = inspiziere_array(np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int64))

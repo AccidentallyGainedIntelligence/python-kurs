@@ -20,19 +20,40 @@ Genau hier liegt der Unterschied — auf einen Blick:
   └────┴────┴────┴────┴────┴────┘        Rechnen geht 10- bis 100-mal schneller!
 
 ──────────────────────────────────────────────────────────────────────────────
-  KURZES GLOSSAR VORAB (damit kein Begriff im Code fremd wirkt)
+  GLOSSAR VORAB (kurz und verständlich, damit kein Begriff im Code fremd wirkt)
 ──────────────────────────────────────────────────────────────────────────────
-  NumPy      │ "Numerical Python" – Standard-Bibliothek für Daten-Tabellen.
-  np         │ Weltweit üblicher Kurzname beim Import ("import numpy as np").
-  ndarray    │ "N-dimensional Array" – der eigentliche Typ eines NumPy-Arrays.
-  1D/2D/3D   │ Reihe (1D), Tabelle (2D) oder gestapelte Tabellen (3D).
-  def        │ Schlüsselwort ("define"), mit dem wir eine Funktion anlegen.
-  dict / str │ Wörterbuch (Name-Wert-Paare) und Zeichenkette (Text in "...").
-  object     │ Allgemeinster Typ in Python (der Wert darf beliebigen Typ haben).
-  .shape     │ Eigenschaft (Attribut): zeigt Zeilen und Spalten, z. B. (2, 3).
-  .ndim      │ "Number of Dimensions" – zählt die Richtungen (Achsen).
-  .tolist()  │ Methode: wandelt ein NumPy-Array zurück in eine Python-Liste.
-  __main__   │ Interner Name für die Datei, die wir gerade direkt starten.
+  NumPy      │ Steht für "Numerical Python" und ist die Standard-Bibliothek,
+             │ mit der Python große Zahlen-Tabellen blitzschnell verarbeitet.
+
+  np         │ Der weltweit übliche Kurzname beim Import ("import numpy as np"),
+             │ damit wir später kurz np.array() statt numpy.array() tippen.
+
+  ndarray    │ Steht für "N-dimensional Array" – der eigentliche Datentyp einer
+             │ NumPy-Tabelle, egal ob flache Reihe, Tabelle oder 3D-Stapel.
+
+  1D/2D/3D   │ Beschreibt die Form der Daten: 1D ist eine einfache Reihe, 2D
+             │ eine klassische Tabelle (Zeilen & Spalten), 3D mehrere Tabellen.
+
+  def        │ Englisches Schlüsselwort für "define": Damit bauen wir uns eine
+             │ eigene, wiederverwendbare Funktion mit einem klaren Namen.
+
+  dict / str │ "dict" ist ein Wörterbuch aus Name-Wert-Paaren (wie ein Register),
+             │ "str" (String) steht für normalen Text in Anführungszeichen.
+
+  object     │ Der allgemeinste Typ in Python – in einer Typ-Notiz bedeutet er
+             │ schlicht: An dieser Stelle dürfen unterschiedliche Werte stehen.
+
+  .shape     │ Eine Eigenschaft (Attribut), die uns sofort verrät, wie viele
+             │ Zeilen und Spalten unsere Tabelle hat – zum Beispiel (2, 3).
+
+  .ndim      │ Steht für "Number of Dimensions" und zählt einfach durch, wie
+             │ viele Richtungen (Achsen) unser Array besitzt (1, 2 oder 3).
+
+  .tolist()  │ Eine eingebaute Methode, die ein NumPy-Array bei Bedarf wieder
+             │ sauber in eine ganz normale Python-Liste zurückverwandelt.
+
+  __main__   │ Pythons interner Name für die Datei, die wir gerade selbst über
+             │ Play gestartet haben (im Gegensatz zu nur importierten Dateien).
 
 Automatische Beispieltests (Doctests):
 >>> erstelle_basis_arrays()["nullen_shape"]

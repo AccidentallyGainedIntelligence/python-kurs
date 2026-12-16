@@ -16,15 +16,28 @@ Zahlen mischen oder bewusst umwandeln, gelten zwei wichtige Praxisregeln:
      WICHTIG: NumPy rundet NICHT, sondern schneidet alles hinter dem Punkt ab.
 
 ──────────────────────────────────────────────────────────────────────────────
-  KURZES GLOSSAR VORAB (damit kein Begriff im Code fremd wirkt)
+  GLOSSAR VORAB (kurz und verständlich, damit kein Begriff im Code fremd wirkt)
 ──────────────────────────────────────────────────────────────────────────────
-  int64      │ 64-Bit-Ganzzahl (ohne Nachkommastellen, 8 Bytes pro Zahl).
-  float64    │ 64-Bit-Kommazahl ("Floating Point", 8 Bytes pro Zahl).
-  uint8      │ "Unsigned 8-Bit Integer" – nur positive Zahlen von 0 bis 255.
-  .astype()  │ Methode: baut eine neue Kopie des Arrays im Wunsch-Datentyp.
-  np.iinfo() │ "Integer Info" – zeigt kleinsten und größten erlaubten Wert.
-  tuple      │ Feste, unveränderliche Klammer-Sammlung mehrerer Rückgabewerte.
-  __main__   │ Interner Name für die Datei, die wir gerade direkt starten.
+  int64      │ Eine 64-Bit-Ganzzahl ohne Nachkommastellen (8 Bytes pro Zahl) –
+             │ der Standard-Ganzzahltyp von NumPy auf modernen Rechnern.
+
+  float64    │ Eine 64-Bit-Kommazahl ("Floating Point", ebenfalls 8 Bytes) –
+             │ damit lassen sich Preise, Messwerte und Nachkommastellen abbilden.
+
+  uint8      │ Steht für "Unsigned 8-Bit Integer": speichert nur ganze Zahlen
+             │ von 0 bis 255 in 1 Byte – perfekt zum Sparen, z. B. bei Pixeln.
+
+  .astype()  │ Eine Methode, mit der wir ein Array gezielt in einen anderen
+             │ Datentyp umwandeln; dabei entsteht immer eine sichere neue Kopie.
+
+  np.iinfo() │ Steht für "Integer Info" und zeigt uns auf Knopfdruck die kleinste
+             │ und größte Zahl, die ein Ganzzahl-Typ überhaupt fassen kann.
+
+  tuple      │ Eine feste, unveränderliche Sammlung in runden Klammern – ideal,
+             │ wenn eine Funktion mehrere Ergebnisse als kleines Paket liefert.
+
+  __main__   │ Pythons interner Name für die Datei, die wir gerade selbst über
+             │ Play gestartet haben (im Gegensatz zu nur importierten Dateien).
 
 Automatische Beispieltests (Doctests):
 >>> konvertiere_zu_int([1.9, 2.2, 3.8])

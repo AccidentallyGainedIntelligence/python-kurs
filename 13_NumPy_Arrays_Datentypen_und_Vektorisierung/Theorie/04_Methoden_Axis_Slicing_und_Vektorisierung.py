@@ -20,16 +20,31 @@ Richtung es zusammenrechnen soll:
                         5          7          9       (eine Summe pro Spalte)
 
 ──────────────────────────────────────────────────────────────────────────────
-  KURZES GLOSSAR VORAB (damit kein Begriff im Code fremd wirkt)
+  GLOSSAR VORAB (kurz und verständlich, damit kein Begriff im Code fremd wirkt)
 ──────────────────────────────────────────────────────────────────────────────
-  axis=0         │ Richtung von oben nach unten (ein Ergebnis pro Spalte).
-  axis=1         │ Richtung von links nach rechts (ein Ergebnis pro Zeile).
-  .mean()        │ Berechnet den Durchschnitt (arithmetisches Mittel).
-  .flatten()     │ Macht aus einer 2D-Tabelle wieder eine flache 1D-Reihe.
-  Vektorisierung │ Rechnen auf dem ganzen Array gleichzeitig (ohne Schleife).
-  list[list[int]]│ Verschachtelte Liste: eine Liste aus Zeilen voller Zahlen.
-  int() / float()│ Wandelt NumPy-Zahlen sauber in normale Python-Zahlen um.
-  __main__       │ Interner Name für die Datei, die wir gerade direkt starten.
+  axis=0         │ Gibt die Rechenrichtung von OBEN nach UNTEN vor (über alle
+                 │ Zeilen hinweg) – das Ergebnis ist genau ein Wert pro Spalte.
+
+  axis=1         │ Gibt die Rechenrichtung von LINKS nach RECHTS vor (über alle
+                 │ Spalten hinweg) – das Ergebnis ist genau ein Wert pro Zeile.
+
+  .mean()        │ Berechnet auf Knopfdruck den Durchschnitt (arithmetisches
+                 │ Mittel) aller Zahlen, ohne dass wir selbst teilen müssen.
+
+  .flatten()     │ Legt alle Zeilen einer 2D-Tabelle flach hintereinander in
+                 │ eine einzige 1D-Reihe – praktisch zum Durchsuchen oder Export.
+
+  Vektorisierung │ Bedeutet, dass wir direkt auf dem gesamten Array gleichzeitig
+                 │ rechnen (z. B. arr * 2), statt selbst eine Schleife zu bauen.
+
+  list[list[int]]│ Eine verschachtelte Liste: außen die Tabelle, darin jede
+                 │ einzelne Zeile als eigene Liste aus Ganzzahlen.
+
+  int() / float()│ Wandelt spezielle NumPy-Zahlen sauber in klassische Python-
+                 │ Zahlen um, damit sie überall problemlos weiterverarbeitet werden.
+
+  __main__       │ Pythons interner Name für die Datei, die wir gerade selbst
+                 │ über Play gestartet haben (nicht nur importiert).
 
 Automatische Beispieltests (Doctests):
 >>> daten = analysiere_matrix([[1, 2, 3], [4, 5, 6]])

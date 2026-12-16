@@ -2,7 +2,7 @@
 
 Öffentliche Lern- und Code-Sammlung zu **Python** — flach gegliedert in **13 aufeinander aufbauende Kapitel**, praxisnah sowie laienverständlich durchkommentiert und mit automatischen Doctests (`python3 -m doctest`).
 
-Jedes Kapitel ist klar in **`Theorie/`** (Konzepte & Beispiele) und **`Praxis/`** (Übungs- und Praxisaufgaben) unterteilt.
+Jedes Kapitel ist klar in **`1_Theorie/`** (Konzepte & Beispiele) und **`2_Praxis/`** (Übungs- und Praxisaufgaben) unterteilt.
 
 ## Kapitelübersicht
 
@@ -25,5 +25,5 @@ Zusatz: [Beispiele OOP und UML](./Zusatz_Beispiele_OOP_und_UML) · [PythonLab 11
 ## Tests ausführen
 
 ```bash
-python3 -m doctest 13_NumPy_Arrays_Datentypen_und_Vektorisierung/Praxis/00_Alle_Aufgaben.py
+python3 -m doctest 13_NumPy_Arrays_Datentypen_und_Vektorisierung/2_Praxis/00_Alle_Aufgaben.py
 ```

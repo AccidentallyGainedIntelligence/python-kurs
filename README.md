@@ -1,6 +1,6 @@
 # Python-Kurs – Theorie, Praxis und Code
 
-Öffentliche Lern- und Code-Sammlung zu **Python** — flach gegliedert in **13 aufeinander aufbauende Kapitel**, praxisnah sowie laienverständlich durchkommentiert und mit automatischen Doctests (`python3 -m doctest`).
+Öffentliche Lern- und Code-Sammlung zu **Python** — flach gegliedert in **14 aufeinander aufbauende Kapitel**, praxisnah sowie laienverständlich durchkommentiert und mit automatischen Doctests (`python3 -m doctest`).
 
 Jedes Kapitel ist klar in **`1_Theorie/`** (Konzepte & Beispiele) und **`2_Praxis/`** (Übungs- und Praxisaufgaben) unterteilt.
 
@@ -19,6 +19,7 @@ Jedes Kapitel ist klar in **`1_Theorie/`** (Konzepte & Beispiele) und **`2_Praxi
 11. [Kapitel 11 – OOP, Klassen und Objekte](./11_OOP_Klassen_und_Objekte)
 12. [Kapitel 12 – Vererbung, Mehrfachvererbung und Polymorphie](./12_Vererbung_Mehrfachvererbung_und_Polymorphie)
 13. [Kapitel 13 – NumPy, Arrays, Datentypen und Vektorisierung](./13_NumPy_Arrays_Datentypen_und_Vektorisierung)
+14. [Kapitel 14 – Style Guide, Best Practices und UML](./14_Style_Guide_Best_Practices_und_UML)
 
 Zusatz: [Beispiele OOP und UML](./Zusatz_Beispiele_OOP_und_UML) · [PythonLab 111 Aufgaben](./Zusatz_PythonLab_111_Aufgaben)
 
